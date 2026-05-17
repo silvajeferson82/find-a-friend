@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+model Org {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password_hash String
+  address       String
+  whatsapp      String
+  role          Role     @default(MEMBER)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  pets Pet[]
+
+  @@map("orgs")
+}
+
+model Pet {
+  id      String  @id @default(uuid())
+  name    String
+  age     String
+  size    String
+  energy_level    String
+  independence_level String
+  environment     String
+  description     String?
+  city    String
+  created_at DateTime @default(now())
+
+  org   Org   @relation(fields: [org_id], references: [id])
+  org_id String
+
+  @@map("pets")
+}
