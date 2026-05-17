@@ -1,8 +1,0 @@
-Revise o documento find-a-friend.md e verfique se as seguintes etapas são observadas:
- - etapa inicial de npm init do projeto
- - implementação das libs e configuração do typescript
- - Criação do banco de dados com docker-compose
- - Implementação de testes unitarios a cada use-case criado
- - implementação de tetes e2e para cada controller implemntado
-
-Caso algumas das etapas descritas não estejam no docuemnto, inclua na ordem correta dos eventos
